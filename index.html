@@ -82,7 +82,7 @@
     <h1>Privacy Policy for Rentala</h1>
     <p class="meta">
       <strong>Effective Date:</strong> December 5, 2026 &nbsp;|&nbsp;
-      <strong>Last Updated:</strong> November 27, 2026
+      <strong>Last Updated:</strong> December 15, 2026
     </p>
 
     <p>
@@ -93,7 +93,7 @@
       <strong>In brief:</strong> Rental records are stored on the device where you use Rentala. Rentala does not automatically sync them to a developer-operated server. Optional Google Drive backup and file export are user-initiated and can transfer a copy of the backup outside the device. A small trial record may be backed up automatically through Android and Google Play services under your device settings. Google Play separately processes Full Access purchases.
     </div>
 
-    <p><strong>What changed in this version — November 27, 2026:</strong> Added the 7-day trial, updated free plan limits and Full Access purchase details, and explained trial-record storage, automatic backup, purchase restoration, and data retention.</p>
+    <p><strong>What changed in this version — December 15, 2026:</strong> Clarified App Lock notification redaction, updated free plan limits for unified Property Areas (including unarchiving), and added the <code>HIDE_OVERLAY_WINDOWS</code> permission disclosure.</p>
 
     <h2>1. Information You Store in Rentala</h2>
     <p>
@@ -124,7 +124,7 @@
       Rentala currently uses a local device profile; email/password registration and Firebase sign-in are not part of the current app flow. Core rental workflows do not require a Google account. Google accounts and services are used for optional Drive backup, Google Play purchases and purchase restoration, and supported automatic trial-record backup and restoration. For Drive, Google handles authorization, and Rentala uses the authorized account identity to show the connected account and perform backup actions. The account email and recent transfer metadata (account, filename, and time) are stored locally in the app's Keystore-backed encrypted vault. Google manages authorization grants; Rentala holds the active Drive access token in memory.
     </p>
     <p>
-      If you enable reminders and grant notification permission, Rentala schedules local notifications on your device for dates you configure. Depending on the reminder and your device's notification settings, a notification may show a tenant name, property, due date, or amount on the lock screen. You can change notification permissions and lock-screen visibility in Android settings or adjust reminders in the App.
+      If you enable reminders and grant notification permission, Rentala schedules local notifications on your device for dates you configure. When App Lock is enabled, Rentala redacts due, lease-expiration, and reminder notification titles and details. When App Lock is off, a notification may show a tenant name, property, due date, or amount on the lock screen depending on your device settings. You can change notification permissions and lock-screen visibility in Android settings or adjust reminders in the App.
     </p>
 
     <h2>3. Optional Export, Sharing, and Google Drive Backup</h2>
@@ -146,7 +146,7 @@
 
     <h2>4. Third-Party Processing and Purchases</h2>
     <p>
-      Rentala offers a 7-day Full Access trial with no area, property, or unit limits. For new users, it starts when you save your first real record; viewing the Sample Preview does not start it. Existing free users with real records and no recovered trial record start their trial when the App is first opened after updating. After the trial, the free plan allows 2 areas, 2 active properties per area (plus 2 in the unassigned "No area" group), and 2 active units per property. Existing data stays visible, editable, and usable, including records above these limits. Only adding areas, properties, or units past a limit is blocked; moving a property into an area already at its limit is also blocked. Limits do not delete your data or block backup restoration.
+      Rentala offers a 7-day Full Access trial with no area, property, or unit limits. For new users, it starts when you save your first real record; viewing the Sample Preview does not start it. Existing free users with real records and no recovered trial record start their trial when the App is first opened after updating. After the trial, the free plan allows 2 property areas, 2 active properties per area, and 2 active units per property. Existing data stays visible, editable, and usable, including records above these limits. Only adding areas, properties, or units past a limit—or moving or unarchiving a property or unit past an active limit—is blocked. Limits do not delete your data or block backup restoration.
     </p>
     <p>
       To preserve trial status across reinstalls, device changes, and backup restores, Rentala keeps a small trial record containing the trial start time, last-used time, and format version. It contains no names, tenant details, property details, or other rental data. Copies are kept in local app preferences and the signed trial file on the device, and through Google Block Store when available. When a trial record exists, exported backups include a signed trial stamp containing the trial start time, export time, format version, and signature. Nothing in the trial record or stamp is sent to Rentala servers; Rentala does not operate a trial-record server.
@@ -177,6 +177,7 @@
       <li><code>com.android.vending.BILLING</code>: Supports Google Play purchases and purchase restoration.</li>
       <li><code>USE_BIOMETRIC</code> and the compatibility permission <code>USE_FINGERPRINT</code>: Support Android biometric authentication for App Lock without giving Rentala access to biometric templates.</li>
       <li><code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code>: Declared by Android background-work libraries to support scheduled work on the device.</li>
+      <li><code>HIDE_OVERLAY_WINDOWS</code>: Protects App Lock, Security Settings, recovery, and backup password dialogs from screen-overlay interference while keeping in-app screenshots available.</li>
     </ul>
     <p>
       Rentala does not request camera or broad media/filesystem storage permissions. File export/import, PDF printing, and sharing are initiated through Android's system picker, print framework, or share interface.
