@@ -13,7 +13,7 @@ The policy is automatically validated and deployed to GitHub Pages via GitHub Ac
 ## Updating the policy
 
 1. Edit `index.html` and update its effective/last-updated dates when the policy changes.
-2. Mirror any applicable updates into `src/components/PrivacyPolicy.tsx` in [`fak3rfac3/rentala-web`](https://github.com/fak3rfac3/rentala-web).
+2. Pushing to `main` automatically dispatches a sync PR into [`fak3rfac3/rentala-web2.0`](https://github.com/fak3rfac3/rentala-web2.0) (requires the `RENTALA_WEB_DISPATCH_TOKEN` repository secret; otherwise `rentala-web2.0` syncs on its daily schedule). Review any free-plan limits or Terms copy if the policy update changes product rules.
 3. Ensure `python scripts/validate_policy.py` and the **Validate privacy policy** workflow pass.
 4. After deployment completes, verify <https://fak3rfac3.github.io/rentala-privacy/> on mobile and desktop.
 5. Update the privacy-policy URL in Google Play Console if the published URL changes.
